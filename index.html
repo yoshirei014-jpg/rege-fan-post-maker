@@ -4,234 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111827">
-<title>RE-GE Fan Post Maker</title>
+<title>RE-GE 海外ファン投稿メーカー</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;color:#111827;background:#f5f7fb}
-*{box-sizing:border-box} body{margin:0} .wrap{max-width:720px;margin:auto;padding:20px 16px 40px}
-.card{background:white;border:1px solid #e5e7eb;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(17,24,39,.06)}
-h1{font-size:25px;margin:4px 0 6px} h2{font-size:17px;margin:0 0 10px}.sub{color:#6b7280;font-size:13px}
-label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
-textarea,input,select{width:100%;border:1px solid #d1d5db;border-radius:12px;padding:12px;font:inherit;background:#fff}
-textarea{min-height:130px;resize:vertical}
-button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px}
-.primary{width:100%;background:#111827;color:white}.secondary{background:#eef2ff;color:#3730a3}.xbtn{background:#111827;color:white}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;min-width:130px}
-#result,.result-box{white-space:pre-wrap;min-height:100px;background:#f9fafb;border-radius:12px;padding:14px;border:1px solid #e5e7eb}
-.result-box{margin-top:6px}
-.status{font-size:13px;margin-top:10px;color:#6b7280}.ok{color:#047857}.err{color:#b91c1c}
-details{margin-top:10px}summary{font-weight:700;cursor:pointer}
-.small{font-size:12px;color:#6b7280;line-height:1.55}
-.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#111827;--muted:#667085;--line:#dfe3ea;--primary:#111827;--soft:#eef0ff;--ok:#198754;--err:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Helvetica Neue",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 14px 50px}
+h1{font-size:25px;margin:8px 4px 4px}
+.subtitle{color:var(--muted);margin:0 4px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 2px 12px rgba(16,24,40,.04)}
+h2{font-size:21px;margin:0 0 16px}
+label{display:block;font-weight:700;margin:14px 0 7px}
+textarea,input,select{width:100%;border:1px solid #cfd5df;border-radius:14px;padding:14px;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+input,select{min-height:50px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:800;cursor:pointer}
+.primary{background:var(--primary);color:#fff;width:100%;margin-top:16px}
+.secondary{background:var(--soft);color:#3530a8}
+.xbtn{background:#111;color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.status{margin:12px 0 0;padding:10px 12px;border-radius:12px;color:var(--muted);background:#f7f8fa;white-space:pre-wrap}
+.status.ok{color:var(--ok);background:#eaf7ef}.status.err{color:var(--err);background:#fff0f0}
+.result{min-height:170px;white-space:pre-wrap;line-height:1.65;background:#fafbfc;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:17px}
+.jp{min-height:120px}
+.note{font-size:14px;line-height:1.6;color:var(--muted)}
+details summary{font-weight:800;font-size:19px;cursor:pointer}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#eef2f7;color:#475467;font-size:12px;margin-left:6px}
+@media(max-width:560px){.row,.actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <span class="badge">STEP 1</span>
-    <h1>RE-GE Fan Post Maker</h1>
-    <div class="sub">RE-GE公式Xの投稿を読んで、海外オタク風の英語リアクションを作る試作版</div>
-  </div>
+<main>
+  <h1>🌎 RE-GE 海外ファン投稿メーカー</h1>
+  <p class="subtitle">日本語の感想を、自然な英語のX投稿に変換します。</p>
 
-  <div class="card">
-    <h2>① 公式X投稿</h2>
-    <label for="url">元投稿のURL</label>
-    <input id="url" placeholder="https://x.com/RE_GE_official/status/...">
-    <label for="source">投稿本文</label>
-    <textarea id="source" placeholder="X公式投稿の本文をコピーして貼り付けてください。"></textarea>
+  <section class="card">
+    <h2>① 感想を入力</h2>
+    <label for="source">投稿・動画などのURL（任意）</label>
+    <input id="source" type="url" placeholder="https://x.com/...">
 
-    <label for="tone">感想のタイプ</label>
-    <select id="tone">
-      <option value="hype">🔥 熱量高め</option>
-      <option value="casual">✨ 自然な海外ファン</option>
-      <option value="emotional">🥹 エモーショナル</option>
-      <option value="analysis">👀 少し分析的</option>
-    </select>
+    <label for="text">日本語の感想</label>
+    <textarea id="text" placeholder="例：この発表は本当に楽しみ！これからもっと見ていきたいです。"></textarea>
 
-    <button class="primary" id="generate">英語の感想を作る</button>
-    <div id="status" class="status">AIキー未設定の場合はデモ文章を生成します。</div>
-  </div>
-
-  <div class="card">
-    <h2>② 生成結果</h2>
-    <div id="result">ここに英語の感想が表示されます。</div>
     <div class="row">
-      <button class="secondary" id="copy">コピー</button>
-      <button class="xbtn" id="openx">Xを開く</button>
+      <div>
+        <label for="tone">熱量</label>
+        <select id="tone">
+          <option value="low">🌱 控えめ</option>
+          <option value="normal" selected>😊 自然</option>
+          <option value="high">🔥 熱量高め</option>
+        </select>
+      </div>
+      <div>
+        <label for="style">投稿スタイル</label>
+        <select id="style">
+          <option value="natural" selected>自然なファン投稿</option>
+          <option value="short">短くシンプル</option>
+          <option value="excited">海外ファンらしく熱く</option>
+        </select>
+      </div>
     </div>
-    <button class="primary" id="translate">日本語に戻して確認</button>
-    <div id="translateStatus" class="status">英語の感想を作った後、内容確認用の日本語訳を表示できます。</div>
-    <label for="japanese">日本語確認</label>
-    <div id="japanese" class="result-box">ここに確認用の日本語訳が表示されます。</div>
-  </div>
 
-  <div class="card">
+    <button id="generate" class="primary">✨ 英語の感想を作る</button>
+    <div id="status" class="status">APIキー未設定の場合はデモ文章を生成します。</div>
+  </section>
+
+  <section class="card">
+    <h2>② 生成結果</h2>
+    <div id="result" class="result">ここに英語の感想が表示されます。</div>
+    <div class="actions">
+      <button id="copy" class="secondary">コピー</button>
+      <button id="openx" class="xbtn">𝕏 Xを開く</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>③ 日本語で自動確認</h2>
+    <p class="note">英語が生成されると、自動的に日本語訳も作って意味を確認できます。</p>
+    <div id="jpStatus" class="status">英語を生成すると自動で日本語訳を表示します。</div>
+    <label>日本語確認</label>
+    <div id="japanese" class="result jp">ここに確認用の日本語訳が自動表示されます。</div>
+  </section>
+
+  <section class="card">
     <details>
-      <summary>OpenAI APIキー設定</summary>
-      <p class="small">APIキーを入力すると、このブラウザからOpenAI APIを呼び出します。キーはこのページのコードには埋め込みません。ただし、ブラウザにAPIキーを置く方式は本番運用には安全ではありません。STEP 2以降ではサーバー側に移すことをおすすめします。</p>
+      <summary>🔑 OpenAI APIキー設定 <span class="badge">任意</span></summary>
+      <p class="note">
+        APIキーを設定するとAI生成・日本語訳が有効になります。<br>
+        この簡易版はブラウザからAPIを呼び出します。OpenAIはAPIキーをブラウザ等のクライアント側コードに公開しないよう案内しているため、本番公開用にはサーバー側へ移すのがおすすめです。
+      </p>
       <label for="key">OpenAI API key</label>
       <input id="key" type="password" placeholder="sk-...">
-      <button class="secondary" id="savekey">この端末に保存</button>
-      <button class="secondary" id="clearKey">保存したキーを削除</button>
-      <div class="small" id="keyStatus"></div>
+      <div class="actions">
+        <button id="saveKey" class="secondary">この端末に保存</button>
+        <button id="deleteKey" class="secondary">保存したキーを削除</button>
+      </div>
+      <div id="keyStatus" class="status">APIキーは未設定です。</div>
     </details>
-  </div>
-</div>
+  </section>
+
+  <section class="card">
+    <h2>使い方</h2>
+    <p class="note">
+      1. 日本語で感想を書く → 2. 「英語の感想を作る」→ 3. 日本語訳で確認 → 4. 「コピー」→ 5. 「Xを開く」。
+    </p>
+  </section>
+</main>
 
 <script>
 const $ = id => document.getElementById(id);
-$("key").value = localStorage.getItem("rege_openai_key") || "";
-$("keyStatus").textContent = $("key").value ? "APIキーが保存されています。" : "APIキーは未設定です。";
+const KEY_NAME = "rege_openai_api_key";
 
-$("savekey").onclick=()=>{
-  const k=$("key").value.trim();
-  if(k) { localStorage.setItem("rege_openai_key",k); $("keyStatus").textContent="この端末のブラウザに保存しました。"; }
-  else { localStorage.removeItem("rege_openai_key"); $("keyStatus").textContent="APIキーを削除しました。"; }
-};
-$("clearKey").onclick=()=>{
-  localStorage.removeItem("rege_openai_key"); $("key").value=""; $("keyStatus").textContent="保存したキーを削除しました。";
-};
+function getKey(){ return localStorage.getItem(KEY_NAME) || $("key").value.trim(); }
 
-function demo(text,tone,url){
-  const clean=text.replace(/\s+/g," ").trim();
-  const lead={
-    hype:"NO WAY!! 😭🔥 This is so exciting!! ",
-    casual:"This is honestly so exciting! ✨ ",
-    emotional:"This makes me so happy 🥹✨ ",
-    analysis:"I really like the direction RE-GE is taking. 👀 "
-  }[tone];
-  const tail={
-    hype:"I seriously can't wait to see what comes next!! 🔥",
-    casual:"Can't wait to see more from them!",
-    emotional:"I'm really looking forward to the next chapter. 💖",
-    analysis:"I'm curious to see how this develops from here."
-  }[tone];
-  return lead + (clean ? "The announcement itself has me really excited. " : "") + tail + (url ? "\n"+url : "");
+function demoEnglish(text, tone, style){
+  const t = text.trim();
+  if(!t) return "";
+  if(tone === "high" || style === "excited")
+    return `This is honestly so exciting! ✨ ${t} Can't wait to see more from RE-GE!`;
+  if(style === "short")
+    return `So excited about this! ✨ Can't wait to see more from RE-GE!`;
+  return `I'm really excited about this! ✨ Can't wait to see more from RE-GE!`;
 }
 
-async function callOpenAI(source,url,tone,key){
-  const toneText={
-    hype:"very excited and high-energy",
-    casual:"natural and casual, like a genuine overseas fan",
-    emotional:"warm and emotional",
-    analysis:"slightly analytical but still clearly a fan"
-  }[tone];
-  const prompt=`You are a genuine overseas fan of the Japanese idol group RE-GE.
-Read the official X post below and write ONE natural English reaction to it.
-Style: ${toneText}.
-Do not simply translate or summarize the official post. React to the specific information.
-Do not invent facts. Avoid sounding like an advertisement or an AI.
-Use casual social-media English. Emojis are okay but don't overuse them.
-Keep the reaction concise, preferably under 200 characters before the URL.
-If a URL is supplied, put it on a new line at the end.
+function demoJapanese(english){
+  if(!english) return "";
+  return `【デモ訳】\n${english}\n\n※AIキーを設定すると、英語の内容に合わせた自然な日本語訳を生成します。`;
+}
 
-Official X post:
-${source}
-
-Original post URL:
-${url}`;
-
-  const r=await fetch("https://api.openai.com/v1/responses",{
+async function callOpenAI(prompt){
+  const key = getKey();
+  if(!key) throw new Error("OpenAI APIキーが設定されていません。");
+  const r = await fetch("https://api.openai.com/v1/responses",{
     method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer " + key
+    },
     body:JSON.stringify({
-      model:"gpt-5.6",
-      input:prompt
+      model:"gpt-5",
+      input:prompt,
+      store:false
     })
   });
-  if(!r.ok) throw new Error("OpenAI API error: "+r.status);
-  const data=await r.json();
-  const out=(data.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||"").join("").trim();
+  const data = await r.json();
+  if(!r.ok) throw new Error(data?.error?.message || "OpenAI APIへの接続に失敗しました。");
+  if(data.output_text) return data.output_text.trim();
+  const out=(data.output||[]).flatMap(x=>x.content||[])
+    .map(x=>x.text||"").filter(Boolean).join("\n").trim();
   if(!out) throw new Error("AIから文章を取得できませんでした。");
   return out;
 }
 
-$("generate").onclick=async()=>{
-  const source=$("source").value.trim(), url=$("url").value.trim(), tone=$("tone").value;
-  if(!source){$("status").textContent="まず公式Xの投稿本文を貼ってください。";$("status").className="status err";return;}
-  const key=$("key").value.trim();
-  $("generate").disabled=true; $("generate").textContent="生成中…"; $("status").textContent="文章を作っています…"; $("status").className="status";
+$("generate").onclick = async ()=>{
+  const text=$("text").value.trim();
+  if(!text){ $("status").textContent="日本語の感想を入力してください。"; $("status").className="status err"; return; }
+  $("generate").disabled=true;
+  $("status").textContent="英語を作成中…";
+  $("status").className="status";
   try{
     let out;
-    if(key) out=await callOpenAI(source,url,tone,key);
-    else out=demo(source,tone,url);
+    const key=getKey();
+    if(key){
+      const tone=$("tone").selectedOptions[0].textContent;
+      const style=$("style").selectedOptions[0].textContent;
+      const source=$("source").value.trim();
+      out=await callOpenAI(
+`You are an expert social-media editor helping a Japanese fan write a natural English post about RE-GE.
+Convert the Japanese impression below into natural, warm English suitable for X.
+Keep the original meaning. Do not invent facts. Keep it concise and fan-like.
+Tone: ${tone}
+Style: ${style}
+If a URL is provided, do not repeat it in the generated text.
+Japanese impression:
+${text}
+URL:
+${source}`
+      );
+      $("status").textContent="AIで生成しました。";
+      $("status").className="status ok";
+    }else{
+      out=demoEnglish(text,$("tone").value,$("style").value);
+      $("status").textContent="デモモードで生成しました。APIキーを設定するとAI生成になります。";
+      $("status").className="status ok";
+    }
     $("result").textContent=out;
-    $("status").textContent=key ? "AIで生成しました。" : "デモモードで生成しました。APIキーを設定するとAI生成になります。";
-    $("status").className="status ok";
+    $("japanese").textContent="日本語訳を作成しています…";
+    await autoTranslateToJapanese(out);
   }catch(e){
-    $("status").textContent="エラー: "+e.message+"。APIキーや通信状態を確認してください。";
+    $("status").textContent="エラー: " + e.message;
     $("status").className="status err";
-  }finally{$("generate").disabled=false;$("generate").textContent="英語の感想を作る";}
+  }finally{ $("generate").disabled=false; }
 };
 
-async function translateToJapanese(text,key){
-  if(!key) return demoJapanese(text);
-  const prompt=`Translate the following English fan reaction into natural Japanese for confirmation.
-Preserve the meaning, emotion, tone, and emojis. Do not add information.
+async function autoTranslateToJapanese(text){
+  $("jpStatus").textContent="🇯🇵 日本語に自動翻訳中…";
+  $("jpStatus").className="status";
+  try{
+    let jp;
+    if(getKey()){
+      jp=await callOpenAI(
+`Translate the following English social-media post into natural Japanese for confirmation.
+Preserve the exact meaning, emotion, tone, and emojis. Do not add information.
 Return only the Japanese translation.
 
 English:
-${text}`;
-  const r=await fetch("https://api.openai.com/v1/responses",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
-    body:JSON.stringify({
-      model:"gpt-5.6",
-      input:prompt
-    })
-  });
-  if(!r.ok) throw new Error("OpenAI API error: "+r.status);
-  const data=await r.json();
-  const out=(data.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||"").join("").trim();
-  if(!out) throw new Error("日本語訳を取得できませんでした。");
-  return out;
-}
-
-function demoJapanese(text){
-  // APIキー未設定時でも確認できるよう、簡易デモ訳を表示します。
-  return "【デモ訳】\n" + text + "\n\n※AIキーを設定すると、英語の内容に合わせた自然な日本語訳を生成します。";
-}
-
-$("translate").onclick=async()=>{
-  const t=$("result").textContent.trim();
-  const key=$("key").value.trim();
-  if(!t || t.includes("ここに英語")){
-    $("translateStatus").textContent="先に「英語の感想を作る」を押してください。";
-    $("translateStatus").className="status err";
-    return;
-  }
-  $("translate").disabled=true;
-  $("translate").textContent="日本語に変換中…";
-  $("translateStatus").textContent="確認用の日本語訳を作っています…";
-  $("translateStatus").className="status";
-  try{
-    const jp=await translateToJapanese(t,key);
+${text}`
+      );
+      $("jpStatus").textContent="AIで日本語訳を自動生成しました。";
+      $("jpStatus").className="status ok";
+    }else{
+      jp=demoJapanese(text);
+      $("jpStatus").textContent="デモモードです。APIキーを設定するとAIによる自然な日本語訳になります。";
+      $("jpStatus").className="status ok";
+    }
     $("japanese").textContent=jp;
-    $("translateStatus").textContent=key ? "日本語訳を生成しました。内容を確認してください。" : "デモモードです。AIキーを設定すると正確な日本語訳になります。";
-    $("translateStatus").className="status ok";
   }catch(e){
-    $("translateStatus").textContent="エラー: "+e.message+"。APIキーや通信状態を確認してください。";
-    $("translateStatus").className="status err";
-  }finally{
-    $("translate").disabled=false;
-    $("translate").textContent="日本語に戻して確認";
+    $("japanese").textContent="日本語訳を取得できませんでした。";
+    $("jpStatus").textContent="日本語訳エラー: " + e.message;
+    $("jpStatus").className="status err";
+  }
+}
+
+$("copy").onclick = async ()=>{
+  const t=$("result").textContent.trim();
+  if(!t || t.includes("ここに英語の感想")) return;
+  try{
+    await navigator.clipboard.writeText(t);
+    $("status").textContent="コピーしました。";
+    $("status").className="status ok";
+  }catch(e){
+    $("status").textContent="コピーできませんでした。文章を長押ししてコピーしてください。";
+    $("status").className="status err";
   }
 };
 
-$("copy").onclick=async()=>{
-  const t=$("result").textContent;
-  if(!t || t.includes("ここに英語")) return;
-  await navigator.clipboard.writeText(t);
-  $("status").textContent="コピーしました。";
-  $("status").className="status ok";
+$("openx").onclick = ()=>{
+  const text=$("result").textContent.trim();
+  if(!text || text.includes("ここに英語の感想")){
+    $("status").textContent="先に英語の感想を作ってください。";
+    $("status").className="status err"; return;
+  }
+  const url=$("source").value.trim();
+  const full = url ? `${text}\n\n${url}` : text;
+  location.href="https://x.com/intent/post?text="+encodeURIComponent(full);
 };
 
-$("openx").onclick=()=>{
-  const t=$("result").textContent;
-  const u=$("url").value.trim();
-  const text=t || "";
-  // X composer opens with the generated text. The original URL is already included in the result.
-  location.href="https://twitter.com/intent/post?text="+encodeURIComponent(text);
+$("saveKey").onclick=()=>{
+  const k=$("key").value.trim();
+  if(!k){$("keyStatus").textContent="APIキーを入力してください。";$("keyStatus").className="status err";return;}
+  localStorage.setItem(KEY_NAME,k);
+  $("key").value="";
+  $("keyStatus").textContent="APIキーをこの端末に保存しました。";
+  $("keyStatus").className="status ok";
 };
+
+$("deleteKey").onclick=()=>{
+  localStorage.removeItem(KEY_NAME);
+  $("key").value="";
+  $("keyStatus").textContent="保存したAPIキーを削除しました。";
+  $("keyStatus").className="status ok";
+};
+
+if(localStorage.getItem(KEY_NAME)){
+  $("keyStatus").textContent="この端末に保存されたAPIキーがあります。";
+  $("keyStatus").className="status ok";
+}
 </script>
 </body>
 </html>
